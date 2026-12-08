@@ -383,11 +383,13 @@
 
   /* ---------- 第 4 步：生成查驗單 ---------- */
   var FIELDS = { fProject: 'project', fItem: 'item', fContractor: 'contractor', fDate: 'date', fFormNo: 'formNo', fCompany: 'company' };
-  var DEFAULTS = { project: 'KL(二期)前置作業假設工程', item: '', contractor: '正鼎營造股份有限公司', date: '', formNo: '', company: '福華工程股份有限公司' };
+  var DEFAULTS = { project: '日月光半導體製造股份有限公司南科路竹廠(二期)新建工程', item: '', contractor: '正鼎營造股份有限公司', date: '', formNo: '', company: '福華工程股份有限公司' };
   var genPhotos = [], genFolderId = null, genFolderName = '';
 
   function initForm() {
     var saved = store.get('form', {});
+    // 舊工程名稱改為新抬頭
+    if (saved.project && /^KL\(二期\)/.test(saved.project)) { saved.project = DEFAULTS.project; store.set('form', saved); }
     Object.keys(FIELDS).forEach(function (id) {
       var k = FIELDS[id];
       $(id).value = k === 'date' ? rocDate() : (saved[k] != null ? saved[k] : DEFAULTS[k]);

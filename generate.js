@@ -80,6 +80,13 @@
       cell(9028, para('說明： ' + ((photo && photo.caption) || ''), 28), span) + '</w:tr>';
   }
 
+  // 標題太長時自動縮小字級，確保一行放得下（版面寬約 450 點；半形字算半個字寬）
+  function titleSize(text, max) {
+    var w = 0;
+    String(text || '').split('').forEach(function (ch) { w += ch.charCodeAt(0) < 256 ? 0.55 : 1; });
+    return Math.max(24, Math.min(max, Math.floor(880 / Math.max(w, 1))));
+  }
+
   function pageBlock(info, p1, p2, n, first) {
     var tblPr = '<w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>' +
       ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (k) {
@@ -87,8 +94,8 @@
       }).join('') +
       '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="28" w:type="dxa"/><w:right w:w="28" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000"/></w:tblPr>' +
       '<w:tblGrid><w:gridCol w:w="4423"/><w:gridCol w:w="4605"/></w:tblGrid>';
-    return para(info.company, 40, { center: true, bold: true, pageBreak: !first }) +
-      para(info.project, 40, { center: true, bold: true }) +
+    return para(info.company, titleSize(info.company, 40), { center: true, bold: true, pageBreak: !first }) +
+      para(info.project, titleSize(info.project, 40), { center: true, bold: true }) +
       para('查驗相片', 32, { center: true, bold: true }) +
       '<w:tbl>' + tblPr +
       '<w:tr>' + CELL_MAR + cell(4423, para('工程項目: ' + info.item, 28)) + cell(4605, para('查驗表單編號: ' + info.formNo, 28)) + '</w:tr>' +
